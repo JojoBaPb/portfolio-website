@@ -23,6 +23,168 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* --- Hero Command-Wall Spotlight (decorative, aria-hidden) --- */
+  const hero = document.querySelector(".hero");
+  const cmdBg = document.querySelector(".cmd-spotlight-bg");
+  const cmdBase = cmdBg && cmdBg.querySelector(".cmd-layer--base");
+  const cmdGlow = cmdBg && cmdBg.querySelector(".cmd-layer--glow");
+
+  if (hero && cmdBg && cmdBase && cmdGlow) {
+    const commands = [
+      "ss -tulpn | grep :8000",
+      "docker compose up -d --build",
+      "alembic upgrade head",
+      "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM urls;",
+      "git rebase -i HEAD~3",
+      "cmake -B build -DCMAKE_BUILD_TYPE=Release",
+      "ctest --test-dir build --output-on-failure",
+      "perf top -p $(pgrep -f uvicorn)",
+      "journalctl -u nginx -f",
+      "redis-cli INFO memory",
+      "strace -e trace=network -p 1420",
+      "systemctl status postgresql",
+      "git bisect start",
+      "uvicorn app.main:app --reload --port 8000",
+      "psql -h localhost -U postgres -d appdb",
+      "docker logs -f --tail 100 api",
+      "git log --oneline --graph --decorate",
+      "pytest -x -q --maxfail=1",
+      "valgrind --leak-check=full ./build/engine",
+      "gdb -batch -ex bt ./build/engine core",
+      "lsof -i :5432",
+      "VACUUM (ANALYZE, VERBOSE) orders;",
+      "git stash push -m wip",
+      "curl -sS -i localhost:8000/health",
+      "tail -f /var/log/postgresql/postgresql.log",
+      "docker exec -it db psql -U postgres",
+      "celery -A config worker -l info",
+      "python manage.py migrate --plan",
+      "htop -p $(pgrep -d, -f gunicorn)",
+      "iostat -x 1 3"
+    ];
+
+    const escapeHtml = (str) =>
+      str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    const sqlKeywords = /^(EXPLAIN|SELECT|FROM|WHERE|VACUUM|INSERT|UPDATE|DELETE|\(?ANALYZE,?|BUFFERS\)?|VERBOSE\)?)$/;
+
+    // Wrap each command in color-only Catppuccin Mocha spans while keeping
+    // the exact same character sequence and spacing as the plain base layer.
+    const highlightCommand = (cmd) => {
+      const tokens = cmd.split(/(\s+)/);
+      let expectBin = true;
+      const rendered = tokens.map((tok) => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        const safe = escapeHtml(tok);
+        if (tok === "|") {
+          expectBin = true;
+          return '<span class="cmd-text">|</span>';
+        }
+        if (sqlKeywords.test(tok)) {
+          expectBin = false;
+          return '<span class="cmd-arg">' + safe + "</span>";
+        }
+        if (expectBin) {
+          expectBin = false;
+          return '<span class="cmd-bin">' + safe + "</span>";
+        }
+        if (tok.startsWith("-")) {
+          return '<span class="cmd-flag">' + safe + "</span>";
+        }
+        if (/[/.:~]/.test(tok) || /^[A-Z0-9_]+;?$/.test(tok)) {
+          return '<span class="cmd-arg">' + safe + "</span>";
+        }
+        return '<span class="cmd-text">' + safe + "</span>";
+      });
+      return '<span class="cmd-prompt">$</span> ' + rendered.join("") + "   ";
+    };
+
+    // Deterministic shuffle so the wall looks the same on every load and resize.
+    const buildWall = (charCount) => {
+      let seed = 42;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const htmlParts = [];
+      let length = 0;
+      let deck = [];
+      while (length < charCount) {
+        if (deck.length === 0) {
+          deck = commands.slice();
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+        }
+        const raw = deck.pop();
+        htmlParts.push(highlightCommand(raw));
+        length += raw.length + 5; // "$ " + raw + "   "
+      }
+      return htmlParts.join("");
+    };
+
+    const fillWall = () => {
+      const rect = cmdBg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      // Measure one monospace glyph and one line in the actual rendered style.
+      const probe = document.createElement("span");
+      probe.textContent = "0".repeat(100);
+      probe.style.visibility = "hidden";
+      probe.style.whiteSpace = "pre";
+      cmdBase.textContent = "";
+      cmdBase.appendChild(probe);
+      const charWidth = probe.getBoundingClientRect().width / 100 || 7;
+      const lineHeight = parseFloat(getComputedStyle(cmdBase).lineHeight) || 20;
+
+      const cols = Math.ceil(rect.width / charWidth);
+      const rows = Math.ceil(rect.height / lineHeight) + 2; // overfill so no bottom gap
+      const wallHtml = buildWall(cols * rows);
+
+      cmdBase.innerHTML = wallHtml;
+      cmdGlow.innerHTML = wallHtml;
+    };
+
+    fillWall();
+
+    let resizeFrame = null;
+    const scheduleFill = () => {
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = null;
+        fillWall();
+      });
+    };
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(scheduleFill).observe(cmdBg);
+    } else {
+      window.addEventListener("resize", scheduleFill);
+    }
+
+    // Pointer tracking (batched to one write per animation frame).
+    let pointerFrame = null;
+    let nextX = -999;
+    let nextY = -999;
+    const applyPointer = () => {
+      pointerFrame = null;
+      cmdBg.style.setProperty("--x", nextX + "px");
+      cmdBg.style.setProperty("--y", nextY + "px");
+    };
+    const queuePointer = (x, y) => {
+      nextX = x;
+      nextY = y;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(applyPointer);
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const rect = cmdBg.getBoundingClientRect();
+      queuePointer(event.clientX - rect.left, event.clientY - rect.top);
+    });
+    hero.addEventListener("pointerleave", () => queuePointer(-999, -999));
+  }
+
   /* --- Tagline Typing Effect (respecting prefers-reduced-motion) --- */
   const tagline = document.getElementById("tagline");
   if (tagline) {

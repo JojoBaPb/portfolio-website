@@ -82,37 +82,87 @@ h1, h2, h3 {
 
 /* 4. Hero Section & Navigation */
 .hero {
- position: relative; /* Needed for absolute positioning of the image */
-  overflow: hidden; /* Hides image overflow */
+  position: relative; /* Needed for absolute positioning of the command wall */
+  overflow: hidden;
   display: flex;
-  flex-direction: column; /* Stack intro and image vertically initially */
+  flex-direction: column;
   align-items: center;
   justify-content: center; /* Center content vertically */
   min-height: 100vh; /* Ensure it takes full viewport height */
   padding: 20px;
   text-align: center; /* Center text by default */
+  background-color: #11111b; /* Catppuccin Mocha Crust */
+  background-image: radial-gradient(circle at 50% 40%, #181825 0%, #11111b 75%); /* Subtle Mantle radial lift */
 }
 
-/* New: Make the image an overlay background */
-.hero-image {
+/* Command-wall spotlight: decorative Catppuccin Mocha terminal text revealed under the pointer */
+.cmd-spotlight-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0; /* Place behind text */
-  display: flex; /* Use flex to center the image itself */
-  align-items: center;
-  justify-content: center;
-  overflow: hidden; /* Ensure image doesn't overflow its container */
+  inset: 0;
+  z-index: 0; /* Behind .intro (z-index: 1) */
+  overflow: hidden;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
 }
 
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* This is key: crops and covers the area */
-  object-position: center center; /* Centers the image within its bounds */
-  filter: brightness(0.4) contrast(1.2); /* Adjust for mood and readability */
+.cmd-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.cmd-layer--base,
+.cmd-layer--base span {
+  color: rgba(108, 112, 134, 0.22); /* Catppuccin Mocha Overlay0 */
+}
+
+.cmd-layer--glow {
+  color: #cdd6f4; /* Catppuccin Mocha Text */
+  -webkit-mask-image: radial-gradient(220px circle at var(--x, -999px) var(--y, -999px), #000 0%, transparent 100%);
+  mask-image: radial-gradient(220px circle at var(--x, -999px) var(--y, -999px), #000 0%, transparent 100%);
+}
+
+/* Catppuccin Mocha syntax tokens (color-only to preserve exact glyph alignment with base layer) */
+.cmd-prompt {
+  color: #cba6f7; /* Mauve */
+}
+
+.cmd-bin {
+  color: #94e2d5; /* Teal */
+}
+
+.cmd-flag {
+  color: #fab387; /* Peach */
+}
+
+.cmd-arg {
+  color: #a6e3a1; /* Green */
+}
+
+.cmd-text {
+  color: #cdd6f4; /* Text */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmd-layer--glow {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .cmd-layer--glow {
+    display: none;
+  }
 }
 
 /* New: Ensure text is readable */
