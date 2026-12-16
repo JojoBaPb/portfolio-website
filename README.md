@@ -1,61 +1,68 @@
-# Sipo Mudenda - Personal Portfolio
+# Sipo Mudenda &mdash; Backend &amp; Systems Engineer Portfolio
 
-![Cosmic Coder Portfolio](https://placehold.co/1200x600/0B0C10/66FCF1?text=Sipo%27s%20Portfolio)
+Source code for my static engineering portfolio at [**jojoba.dev**](https://jojoba.dev), showcasing backend APIs, data pipelines, and C/C++20 systems work. Built with semantic HTML, CSS, and zero-dependency Vanilla JavaScript.
 
-This is the source code for my personal portfolio website. It was built from scratch to showcase my skills, projects, and professional background as a software engineer. The site is fully responsive and features a custom "Cosmic Coder" theme.
-
-**Live Demo**: [**sipo-portfolio.netlify.app**](https://sipo-portfolio.netlify.app)
+**Live Site**: [**https://jojoba.dev**](https://jojoba.dev)
 
 ---
 
-## ## Features
+## Features
 
-* **"Cosmic Coder" Theme**: A sleek, aesthetic with a seamless dark/light mode toggle.
-* **Dynamic Project Display**: Projects are loaded dynamically from a JavaScript object and displayed in a responsive grid.
-* **Project Modals**: Detailed pop-up modals for each project, showing descriptions, technologies used, and links to GitHub/live demos.
-* **Smooth Scrolling & Animations**: Smooth scrolling for navigation and subtle fade-in animations for each section as the user scrolls.
-* **Professional Sections**: Includes detailed sections for About Me, Skills, a timeline-style Experience/Education section, and a working Contact Form powered by Formspree.
-* **Fully Responsive**: The layout is optimized for all screen sizes, from mobile phones to desktop monitors.
-
----
-
-## ## Tech Stack
-
-This is a static website built with vanilla technologies, with no frameworks or compilers.
-
-* **Frontend**:
-    * HTML5
-    * CSS3 (Flexbox, Grid, Custom Variables)
-    * Vanilla JavaScript (DOM Manipulation, Intersection Observer API, Fetch API)
-* **Tooling**:
-    * [Live Server](https://www.npmjs.com/package/live-server) for local development.
-    * Git & GitHub for version control.
+* **Dual-Theme Design**:
+  * **Dark Mode**: Catppuccin Mocha command-wall spotlight hero paired with a deep-space starfield backdrop.
+  * **Light Mode**: Clean Orbital Blueprint schematic with drafting grid lines, orbital arcs, and wireframe vectors.
+  * Theme preference persists via `localStorage` and respects `prefers-color-scheme`.
+* **Canvas2D Orbital Defense Cursor**:
+  * Zero-dependency Vanilla JS mini-game running on `#cosmos-canvas` with zone-aware activation exclusively over open space and blueprint margins (keeping `.hero`, panels, cards, forms, and links 100% standard).
+  * Right-click turret anchoring with 360° aiming, left-click beam rifle to intercept incoming asteroids threatening orbiting satellites, and a bottom-right `PILOT: ON/OFF` HUD toggle persisted in `localStorage`.
+  * Optimized for integrated GPUs with batched Canvas2D passes, DPR capping (`<= 1.5`), window-blur pausing, and adaptive 30fps idle / 60fps active piloting frame rates (automatically disabled on touch pointers and `prefers-reduced-motion: reduce`).
+* **Track-Filtered Projects & Modals**: Filterable **Backend** and **C++ / Systems** project cards with keyboard-accessible modals detailing engineering highlights, key design decisions, stack tags, and GitHub links.
+* **Professional Sections**: About Me, categorized Skills, Experience & Education timeline with downloadable PDF resume, and a Formspree-backed Contact Form.
 
 ---
 
-## ## Local Setup
+## Project Structure
 
-To run this project locally:
-
-1.  **Clone the repository:**
-    ```bash
-    
-    git clone https://github.com/JojoBaPb/portfolio-website.git ```
-    
-2.  **Navigate to the project directory:**
-    ```bash
-    cd portfolio-website
-    ```
-3.  **Start a local server.** You can use the `live-server` extension in your code editor or run a simple Python server:
-    ```bash
-    python -m http.server
-    ```
-4.  Open your browser and go to `http://localhost:8000`.
+```text
+.
+├── index.html                           # Semantic markup & project modal
+├── css/styles.css                       # Dual-theme tokens, layout & HUD styles
+├── js/script.js                         # Theme, hero spotlight, modals & Canvas2D engine
+├── live_server.py                       # Local development preview server
+└── assets/
+    ├── documents/Sipo_Mudenda_Resume.pdf
+    ├── images/linkedin-preview.jpg      # Social preview & project thumbnails
+    ├── favicon.ico / *.png              # Favicons & touch icons
+    └── site.webmanifest
+```
 
 ---
 
-## ## Contact
+## Tech Stack
 
-Created by **Sipo "Jojo" Mudenda** - feel free to connect with me!
+* **Frontend**: Semantic HTML5, CSS3 (Flexbox, Grid, CSS Custom Properties), Vanilla JavaScript (Canvas2D, Intersection Observer API, `localStorage`).
+* **Hosting & Tooling**: Static deployment (Netlify), Python `http.server` / `live_server.py`, Git & GitHub.
 
+---
+
+## Local Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/JojoBaPb/portfolio-website.git
+   cd portfolio-website
+   ```
+2. **Start a local server:**
+   ```bash
+   python3 -m http.server 8000
+   ```
+3. Open `http://localhost:8000` in your browser.
+
+---
+
+## Contact
+
+Created by **Sipo "Jojo" Mudenda** &mdash; Backend &amp; Systems Engineer (Lusaka, Zambia, UTC+2).
+
+* **Portfolio**: [jojoba.dev](https://jojoba.dev)
 * **GitHub**: [@JojoBaPb](https://github.com/JojoBaPb)
