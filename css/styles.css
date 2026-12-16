@@ -73,6 +73,60 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
+/* Full-Page Aerospace Background Layer (below .hero, behind main/section/footer) */
+.cosmos-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cosmos-nebula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(ellipse 52% 80% at 50% 50%, rgba(248, 250, 252, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 35%, transparent 48%, rgba(30, 64, 175, 0.06) 100%),
+    linear-gradient(to right, rgba(30, 64, 175, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(30, 64, 175, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+  transition: background-color 0.3s ease;
+}
+
+:root.dark-mode .cosmos-nebula,
+body.dark-mode .cosmos-nebula {
+  background-color: #070910;
+  background-image:
+    radial-gradient(ellipse 46% 78% at 50% 50%, rgba(7, 9, 16, 0.72) 0%, rgba(7, 9, 16, 0.25) 58%, transparent 100%),
+    radial-gradient(ellipse 58% 50% at 14% 24%, rgba(203, 166, 247, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 54% 48% at 86% 28%, rgba(116, 199, 236, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 56% 48% at 16% 78%, rgba(137, 180, 250, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 46% at 84% 76%, rgba(148, 226, 213, 0.12) 0%, transparent 68%);
+  background-size: 100% 100%;
+}
+
+#cosmos-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+main,
+section,
+footer {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
 .container {
   width: 90%;
   max-width: 1200px;
@@ -83,6 +137,7 @@ h1, h2, h3 {
 /* 4. Hero Section & Navigation */
 .hero {
   position: relative; /* Needed for absolute positioning of the command wall */
+  z-index: 2; /* Sits above .cosmos-bg */
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -696,6 +751,115 @@ body.dark-mode .modal-decision-box {
   outline-offset: 2px;
 }
 
+/* Translucent Section Backing Panels (About, Skills, Experience Timeline & Contact Form) */
+.section-panel {
+  border-radius: 14px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(30, 64, 175, 0.12);
+  box-shadow: 0 8px 28px var(--shadow-color);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin: 0 auto;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+:root.dark-mode .section-panel,
+body.dark-mode .section-panel {
+  background: rgba(17, 17, 27, 0.78);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.section-panel--about {
+  max-width: 840px;
+}
+
+.section-panel--about ul {
+  padding-left: 1.25rem;
+}
+
+.section-panel--about li + li {
+  margin-top: 0.45rem;
+}
+
+.section-panel--skills {
+  max-width: 1040px;
+}
+
+.section-panel--skills .skills-container {
+  margin-top: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.section-panel--skills .skill-category {
+  background: rgba(248, 250, 252, 0.75);
+  border-radius: 10px;
+  padding: 1.15rem;
+  transition: background-color 0.3s ease;
+}
+
+:root.dark-mode .section-panel--skills .skill-category,
+body.dark-mode .section-panel--skills .skill-category {
+  background: rgba(11, 13, 20, 0.65);
+}
+
+.section-panel--skills .skill-category h3 {
+  margin-top: 0;
+}
+
+.section-panel--timeline {
+  max-width: 840px;
+}
+
+.section-panel--contact {
+  max-width: 760px;
+}
+
+.section-panel .timeline-block:last-of-type {
+  margin-bottom: 0;
+}
+
+.section-panel .timeline-category-heading {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.section-panel .resume-timeline {
+  max-width: none;
+  margin: 20px 0 30px 10px;
+}
+
+.section-panel .resume-item ul {
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .section-panel--skills .skills-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  #about.container,
+  #skills.container,
+  #resume.container,
+  #contact.container {
+    width: 94%;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .section-panel .resume-timeline {
+    margin-left: 8px;
+    padding-left: 18px;
+  }
+
+  .section-panel .resume-item::before {
+    left: -29px;
+  }
+}
+
 /* 12. Resume/Experience Section */
 .timeline-block {
   margin-bottom: 40px;
@@ -820,12 +984,20 @@ body.dark-mode .resume-item code {
   width: 100%;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid var(--text-secondary);
-  background: var(--card-bg);
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  background: #f8fafc;
   color: var(--text-color);
   font-size: 1rem;
   font-family: var(--font-main);
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+:root.dark-mode .form-group input,
+:root.dark-mode .form-group textarea,
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+  background: rgba(11, 13, 20, 0.85);
+  border-color: rgba(148, 163, 184, 0.28);
 }
 
 .form-group input:focus,

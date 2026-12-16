@@ -37,6 +37,11 @@
 </head>
 
 <body>
+  <div class="cosmos-bg" aria-hidden="true">
+    <div class="cosmos-nebula"></div>
+    <canvas id="cosmos-canvas"></canvas>
+  </div>
+
   <header class="hero">
 
     <div class="intro">
@@ -72,26 +77,29 @@
   <main>
     <section id="about" class="container fade-in-section">
       <h2>About Me</h2>
-      <p>
-        Hi, I&rsquo;m Sipo &mdash; a Backend &amp; Systems Engineer based in Lusaka, Zambia (UTC+2). I build reliable REST APIs, database-backed automation backends, and low-level C/C++20 systems.
-      </p>
+      <div class="section-panel section-panel--about">
+        <p>
+          Hi, I&rsquo;m Sipo &mdash; a Backend &amp; Systems Engineer based in Lusaka, Zambia (UTC+2). I build reliable REST APIs, database-backed automation backends, and low-level C/C++20 systems.
+        </p>
 
-      <h3>Engineering Approach</h3>
-      <p>
-        My work is grounded in resource efficiency, clean data modeling, and automated and manual testing. Having developed and deployed systems under real-world hardware and connectivity constraints, I focus on what makes software truly robust: explicit error handling, deterministic memory management, offline resilience, and lean architectures.
-      </p>
+        <h3>Engineering Approach</h3>
+        <p>
+          My work is grounded in resource efficiency, clean data modeling, and automated and manual testing. Having developed and deployed systems under real-world hardware and connectivity constraints, I focus on what makes software truly robust: explicit error handling, deterministic memory management, offline resilience, and lean architectures.
+        </p>
 
-      <h3>Core Technical Focus</h3>
-      <ul>
-        <li><strong>Backend APIs &amp; Data Pipelines</strong> &mdash; FastAPI, Django, PostgreSQL, Pydantic v2, and asynchronous workflows.</li>
-        <li><strong>Systems &amp; Architecture</strong> &mdash; C and C++20, RAII, Finite State Machines, and CMake build configurations.</li>
-        <li><strong>Resilience &amp; Testing</strong> &mdash; Integration testing with pytest, automated regression checks, and performance tuning for resource-constrained environments.</li>
-      </ul>
+        <h3>Core Technical Focus</h3>
+        <ul>
+          <li><strong>Backend APIs &amp; Data Pipelines</strong> &mdash; FastAPI, Django, PostgreSQL, Pydantic v2, and asynchronous workflows.</li>
+          <li><strong>Systems &amp; Architecture</strong> &mdash; C and C++20, RAII, Finite State Machines, and CMake build configurations.</li>
+          <li><strong>Resilience &amp; Testing</strong> &mdash; Integration testing with pytest, automated regression checks, and performance tuning for resource-constrained environments.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="skills" class="container fade-in-section">
       <h2>My Skills</h2>
-      <div class="skills-container">
+      <div class="section-panel section-panel--skills">
+        <div class="skills-container">
         <div class="skill-category">
           <h3>Languages</h3>
           <ul>
@@ -137,12 +145,13 @@
             <li>Git &amp; GitHub</li>
           </ul>
         </div>
+        </div>
       </div>
     </section>
 
     <section id="resume" class="container fade-in-section">
       <h2>Experience &amp; Education</h2>
-      
+      <div class="section-panel section-panel--timeline">
       <div class="timeline-block">
         <h3 class="timeline-category-heading">Experience</h3>
         <div class="resume-timeline">
@@ -219,6 +228,7 @@
       <div class="resume-download">
         <a href="assets/documents/Sipo_Mudenda_Resume.pdf" class="btn" download>Download Full Resume (PDF)</a>
       </div>
+      </div>
     </section>
 
     <section id="projects" class="container fade-in-section">
@@ -235,8 +245,9 @@
 
     <section id="contact" class="container fade-in-section">
       <h2>Get In Touch</h2>
-      <p class="contact-intro">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out.</p>
-      <form id="contact-form" action="https://formspree.io/f/xrbykawq" method="POST">
+      <div class="section-panel section-panel--contact">
+        <p class="contact-intro">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out.</p>
+        <form id="contact-form" action="https://formspree.io/f/xrbykawq" method="POST">
         <div class="form-group">
           <label for="name">Your Name</label>
           <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
@@ -249,8 +260,9 @@
           <label for="message">Your Message</label>
           <textarea id="message" name="message" rows="6" required maxlength="5000"></textarea>
         </div>
-        <button type="submit" class="btn">Send Message</button>
-      </form>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
     </section>
   </main>
 
