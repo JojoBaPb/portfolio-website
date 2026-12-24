@@ -1081,24 +1081,56 @@ body.dark-mode .resume-item code {
 }
 
 .resume-download {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   margin-top: 40px;
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 12px 25px;
   background: var(--primary-accent);
   color: var(--btn-text);
   text-decoration: none;
+  text-align: center;
   font-weight: 600;
+  border: 1px solid transparent;
   border-radius: 8px;
-  transition: background 0.3s, transform 0.2s;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.2s;
 }
 
 .btn:hover {
   background: var(--primary-accent-hover);
   transform: translateY(-3px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-accent);
+  border-color: var(--primary-accent);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-code-bg);
+  color: var(--primary-accent);
+  border-color: var(--primary-accent);
+}
+
+@media (max-width: 540px) {
+  .resume-download .btn {
+    width: 100%;
+  }
 }
 
 /* 13. Contact Form */
