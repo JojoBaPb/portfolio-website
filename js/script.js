@@ -209,18 +209,18 @@ document.addEventListener("DOMContentLoaded", () => {
   /* --- Dynamic Project Cards, Filter & Modal --- */
   const projects = [
     {
-      name: "Nexus Job Board API",
+      name: "Kwacha Pay Gateway",
       track: "backend",
-      pitch: "Production-ready job board REST API built with Django REST Framework and PostgreSQL, featuring JWT refresh-token blacklisting and role-based access control.",
+      pitch: "Async mobile-money payment gateway built with FastAPI and PostgreSQL 16, featuring an append-only double-entry ledger, idempotency keys, signed outbox webhooks, and k6 load-tested reliability (110.6 ms p95, 0 double charges).",
       demonstrates: [
-        "JWT refresh-token blacklisting and secure session invalidation via SimpleJWT",
-        "Granular Role-Based Access Control (RBAC) separating employer and candidate permissions",
-        "Relational schema modeling in PostgreSQL with optimized queryset indexing",
-        "Comprehensive interactive OpenAPI/Swagger API documentation"
+        "Append-only double-entry ledger in PostgreSQL 16 with idempotency keys preventing duplicate charges",
+        "Transactional outbox pattern delivering signed webhooks reliably",
+        "k6 load-tested reliability achieving 110.6 ms p95 latency with 0 double charges",
+        "204 pytest tests alongside Prometheus alerting rules and Kustomize Kubernetes manifests"
       ],
-      decision: "Implemented server-side refresh token rotation and blacklisting in PostgreSQL to immediately revoke compromised sessions without sacrificing stateless access token performance.",
-      technologies: ["Python", "Django REST Framework", "PostgreSQL", "SimpleJWT", "RBAC", "OpenAPI"],
-      github: "https://github.com/JojoBaPb/nexus-jobboard-backend",
+      decision: "Paired an append-only double-entry ledger with database-backed idempotency keys and a transactional outbox so retries and webhook delivery remain atomic without risking double charges.",
+      technologies: ["FastAPI", "Python", "PostgreSQL 16", "k6", "pytest", "Prometheus", "Kubernetes", "Kustomize"],
+      github: "https://github.com/JojoBaPb/kwacha-pay-gateway",
       liveDemo: null,
       image: null
     },
@@ -241,18 +241,18 @@ document.addEventListener("DOMContentLoaded", () => {
       image: null
     },
     {
-      name: "GraphQL CRM",
+      name: "Nexus Job Board API",
       track: "backend",
-      pitch: "Customer Relationship Management backend leveraging Django and Graphene-Django GraphQL for structured queries, paired with Celery for background automation.",
+      pitch: "Production-ready job board REST API built with Django REST Framework and PostgreSQL, featuring JWT refresh-token blacklisting and role-based access control.",
       demonstrates: [
-        "Flexible GraphQL query and mutation schemas eliminating client over-fetching",
-        "Asynchronous task processing with Celery and Redis message brokers for background jobs",
-        "Automated recurring cron tasks scheduled via Celery Beat",
-        "Multi-tenant access controls and relational query optimization"
+        "JWT refresh-token blacklisting and secure session invalidation via SimpleJWT",
+        "Granular Role-Based Access Control (RBAC) separating employer and candidate permissions",
+        "Relational schema modeling in PostgreSQL with optimized queryset indexing",
+        "Comprehensive interactive OpenAPI/Swagger API documentation"
       ],
-      decision: "Leveraged GraphQL to allow modular client consumers to fetch nested relationship graphs in a single network round-trip while offloading batch operations to background Celery workers.",
-      technologies: ["Django", "GraphQL", "Graphene-Django", "Celery", "Redis", "PostgreSQL", "Python"],
-      github: "https://github.com/JojoBaPb/alx-backend-graphql_crm",
+      decision: "Implemented server-side refresh token rotation and blacklisting in PostgreSQL to immediately revoke compromised sessions without sacrificing stateless access token performance.",
+      technologies: ["Python", "Django REST Framework", "PostgreSQL", "SimpleJWT", "RBAC", "OpenAPI"],
+      github: "https://github.com/JojoBaPb/nexus-jobboard-backend",
       liveDemo: null,
       image: null
     },
