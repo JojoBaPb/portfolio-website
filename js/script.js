@@ -225,6 +225,22 @@ document.addEventListener("DOMContentLoaded", () => {
       image: null
     },
     {
+      name: "Zambia Data Pipeline",
+      track: "backend",
+      pitch: "Automated economic data pipeline ingesting Bank of Zambia exchange rates, ZamStats CPI PDF bulletins, and World Bank Data360 indicators into DuckDB, modeled with dbt, orchestrated with Dagster, and served on Streamlit.",
+      demonstrates: [
+        "20,808 daily BoZ rows (2006–2026, ZMK/ZMW rebased) with deterministic MD5 idempotency checks",
+        "19 unique ZamStats CPI PDF bulletins parsed with COICOP validation and quarantine routing",
+        "38 dbt build checks (PASS=37 WARN=1 ERROR=0) with daily_refresh completing in 57.69s",
+        "133 passing pytest tests alongside 2 PySpark vs. DuckDB parity tests in Java 17 CI"
+      ],
+      decision: "Paired deterministic MD5 idempotency checks with COICOP validation and quarantine routing so malformed PDF rows never corrupt downstream DuckDB and dbt models during daily_refresh.",
+      technologies: ["Python", "DuckDB", "dbt", "Dagster", "Streamlit", "PySpark", "Docker Compose", "GitHub Actions"],
+      github: "https://github.com/JojoBaPb/zambia-data-pipeline",
+      liveDemo: null,
+      image: null
+    },
+    {
       name: "Async URL Shortener",
       track: "backend",
       pitch: "High-throughput asynchronous URL shortening and redirection service engineered with FastAPI, SQLAlchemy 2.0, asyncpg, and PostgreSQL.",
