@@ -241,6 +241,22 @@ document.addEventListener("DOMContentLoaded", () => {
       image: null
     },
     {
+      name: "Zambia Data Agent",
+      track: "backend",
+      pitch: "Safe, auditable plain-English Q&A over Zambian economic data\u20144-layer SQL guardrails, page-cited ZamStats retrieval, and a repeatable 30-question evaluation (live Claude Opus 5.5 eval pending).",
+      demonstrates: [
+        "0/7 SQL exploits (down from 5/7 on read-only DuckDB) enforced by 4-layer SQL guardrails",
+        "146 offline tests and a 12/30 no-AI baseline on a repeatable 30-question evaluation (live Claude Opus 5.5 eval pending)",
+        "~25.6k isolated rows across 8 tables paired with page-cited ZamStats BM25 retrieval",
+        "Hand-written tool loop with Decimal precision and p95 JSONL tracing"
+      ],
+      decision: "Paired a hand-written tool loop with 4-layer SQL guardrails over read-only DuckDB and Decimal-safe JSONL tracing so queries stay auditable and safe without relying on framework magic.",
+      technologies: ["Python 3.14", "DuckDB", "sqlglot", "Anthropic SDK", "BM25", "Docker", "GitHub Actions"],
+      github: "https://github.com/JojoBaPb/zambia-data-agent",
+      liveDemo: null,
+      image: null
+    },
+    {
       name: "Async URL Shortener",
       track: "backend",
       pitch: "High-throughput asynchronous URL shortening and redirection service engineered with FastAPI, SQLAlchemy 2.0, asyncpg, and PostgreSQL.",
